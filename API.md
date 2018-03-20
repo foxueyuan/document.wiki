@@ -206,8 +206,8 @@ data的具体格式参考以下文档。
 | 参数 | 是否必须 | 类型 | 说明 |
 | ---- | ------- | --- | ---- |
 
+请求示例：https://server/cms/v1/tags
 返回示例：
-
 ```json
 [
 "劳动纠纷",
@@ -236,7 +236,7 @@ data的具体格式参考以下文档。
 | 参数 | 是否必须 | 类型 | 说明 |
 | ---- | ------- | --- | ---- |
 | final_answer | 是 | string | 律师给出的最终答案 |
-| reviewed | 是 | boolean | 是否评论 |
+| reviewed | 是 | boolean | 是否评论过 |
 | updated_tag | 否 | string | 修改后的tag |
 
 请求示例：
