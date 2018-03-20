@@ -138,7 +138,7 @@ data的具体格式参考以下文档。
 
 
 ### 接口定义
-##content management system api
+**content management system api**
 
 ***
 
@@ -148,7 +148,9 @@ data的具体格式参考以下文档。
 
 * **请求地址：**
 
-`https://server/cms/v1/questions`
+`https://server/cms/v1/questions?tag=<tag_string>`
+* **说明**
+如果律师review过后，增加reviewed字段，查询逻辑会过滤掉reviewed=true的问题
 
 * **Header：**
 
@@ -181,4 +183,68 @@ data的具体格式参考以下文档。
 "tag": "婚姻家庭"
 }
 ]
+```
+
+***
+
+* **请求方式：**
+
+`GET（**HTTPS**）`
+
+* **请求地址：**
+
+`https://server/cms/v1/tags`
+
+* **Header：**
+
+| 参数 | 是否必须 | 值 |
+| --- | ------- | -- |
+|Content-Type | 是 | application/json |
+
+* **请求参数：**
+
+| 参数 | 是否必须 | 类型 | 说明 |
+| ---- | ------- | --- | ---- |
+
+返回示例：
+
+```json
+[
+"劳动纠纷",
+"婚姻家庭"
+]
+```
+
+***
+
+* **请求方式：**
+
+`POST（**HTTPS**）`
+
+* **请求地址：**
+
+`https://server/cms/v1/questions/<_id>`
+
+* **Header：**
+
+| 参数 | 是否必须 | 值 |
+| --- | ------- | -- |
+|Content-Type | 是 | application/json |
+
+* **body：**
+
+| 参数 | 是否必须 | 类型 | 说明 |
+| ---- | ------- | --- | ---- |
+| final_answer | 是 | string | 律师给出的最终答案 |
+| reviewed | 是 | boolean | 是否评论 |
+| updated_tag | 否 | string | 修改后的tag |
+
+请求示例：
+https://server/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
+```json
+{
+"final_answer": "根据合同约定处理，发生争议不能协商解决，可以申请劳动仲裁。",
+"reviewed": true,
+"updated_tag": "劳动纠纷--可以为空"
+}
 ```
