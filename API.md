@@ -148,7 +148,7 @@ data的具体格式参考以下文档。
 
 * **请求地址：**
 
-`https://server/cms/v1/questions?tag=<tag_string>`
+`https://server/cms/v1/questions?tag=<tag_string>&reviewed=true`
 * **说明**
 如果律师review过后，增加reviewed字段，查询逻辑会过滤掉reviewed=true的问题
 
@@ -163,6 +163,7 @@ data的具体格式参考以下文档。
 | 参数 | 是否必须 | 类型 | 说明 |
 | ---- | ------- | --- | ---- |
 | tag | 否 | string | 问题类型 |
+| reviewed | 否 | boolean | 是否评论过 |
 
 返回示例：
 
