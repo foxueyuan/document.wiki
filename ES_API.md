@@ -30,10 +30,20 @@
 {
    "errcode" : 0,
    "errmsg" : "ok",
-   "data" : {
-        "content" : "",
-        "confidence" : 0.9
-    }
+   "data" : [
+        {
+            "content" : "",
+            "confidence" : 0.9
+        },
+        {
+            "content" : "",
+            "confidence" : 0.8
+        },
+        {
+            "content" : "",
+            "confidence" : 0.7
+        }
+    ]
 }
 ```
 
