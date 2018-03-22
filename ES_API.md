@@ -53,7 +53,7 @@
 | ---- | ------- | --- | ---- |
 | errcode | 是 | int | 有结果返回0，非0则没有结果返回 |
 | errmsg | 是 | string | errcode为0时返回ok，其他情况返回异常信息 |
-| data | 否 |object | errcode为0时返回查询结果 |
+| data | 否 | array | errcode为0时返回查询结果 |
 
 * **data说明：**
 
