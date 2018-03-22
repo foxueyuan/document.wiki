@@ -148,9 +148,10 @@ data的具体格式参考以下文档。
 
 * **请求地址：**
 
-`https://server/cms/v1/questions?tag=<tag_string>&reviewed=true`
+`https://server/cms/v1/questions?tag=<tag_string>&reviewed=<reviewed>&scroll_id=<scroll_id>`
 * **说明**
 如果律师review过后，增加reviewed字段，查询逻辑会过滤掉reviewed=true的问题
+分页为深分页，由于条数过多浅分页会造成OOM，深分页不能回退。分页参数scroll_id,默认分页是20，目前不开放修改
 
 * **Header：**
 
@@ -163,27 +164,85 @@ data的具体格式参考以下文档。
 | 参数 | 是否必须 | 类型 | 说明 |
 | ---- | ------- | --- | ---- |
 | tag | 否 | string | 问题类型 |
-| reviewed | 否 | boolean | 是否评论过 |
+| reviewed | 否 | boolean | 是否评论过 true/false|
+| scroll_id | 否 | string | 用作ES分页，第一次请求时不需要加此参数，下一页开始每次都需要加上该属性|
+
+请求示例：
+
+1.初始化：
+`https://server/cms/v1/questions?tag=刑事辩护`
 
 返回示例：
 
 ```json
-[{
-"_id":"AWIyuqeG7YT7ZlJSzFnD",
-"title": "劳动合同期限内员工基本工资是每月固定的吗？",
-"question": "入职时劳动合同约定试用期基本工资工资为转正后工资80%，人事出具的工资条试用期的基本工资 = 电话补助+绩效考核+餐补+交通补助 等等。这样一来所谓的基本工资就被定性成包含人为可调减得项目！这样符合劳动法么？难道不是电话补助、餐补、交通补助 本应是在基本工资之外的额外补助么？！",
-"answers": ["根据合同约定处理，发生争议不能协商解决，可以申请劳动仲裁。","您好，根据合同约定处理，发生争议不能协商解决，可以申请劳动仲裁。","需要根据你们的合同约定来确定，发生争议不能协商解决，可以申请劳动仲裁。"],
-"tag": "劳动纠纷"
-},
 {
-"_id": "AWIyuqeG7YT7ZlJSzFmw",
-"title": "孩子父母离婚，孩子跟父亲，离婚时未判定抚养费，现在孩子父亲入狱",
-"url": "http://www.110.com/ask/question-12610662.html",
-"question": "孩子父母离婚，孩子跟父亲，离婚时未判定抚养费，现在孩子父亲入狱，孩子跟奶奶过，母亲是否该负抚养责任？",
-"answers": ["可要求支付抚养费","有责任的","母亲是要负责的，这法定的义务来的","需要的抚养费","应该负抚养责任。","母亲有抚养孩子的义务","孩子母亲有抚养的责任。","当然要承担抚养的重任"],
-"tag": "婚姻家庭"
+    "questions": [
+        {
+            "_id": "AWIyyRtn7YT7ZlJSzG5h",
+            "answers": [
+                "故意杀人的，处死刑、无期徒刑或者十年以上有期徒刑；情节较轻的，处三年以上十年以下有期徒刑",
+                "你好，故意杀人罪，三年以上有期徒刑，如需帮助来电免费咨询。",
+                "没有了解案情无法给出回答。涉及很多具体情节，要会见、阅卷后再谈。需要帮助可与本律师联系。",
+                "十年以上有期徒刑，若需帮助请致电本律师。",
+                "可以判处十年以上，无期徒刑，死刑。"
+            ],
+            "question": "我的朋友几个人喝了酒打架把人打死现在自首一个被抓一个其他都在逃，我想知道他们能判多少年？",
+            "tag": "刑事辩护",
+            "title": "故意杀人罪.我想知道他们能判多少年？"
+        },
+        {
+            "_id": "AWIyyRtn7YT7ZlJSzG5m",
+            "answers": [
+                "再无其他犯罪情形的情况下，三年以上七年以下，五万元当在5-6年左右。",
+                "处三年以下有期徒刑。",
+                "根据司法解释的规定，盗窃五万的，属“数额巨大”，会处三年以上十年以下有期徒刑，并处罚金。但是最终的宣告刑是多少还需视具体案情而定。"
+            ],
+            "question": "盗窃罪五万左右判多久",
+            "tag": "刑事辩护",
+            "title": "盗窃罪五万左右判多久"
+        }
+    ],
+    "scroll_id": "DnF1ZXJ5VGhlbkZldGNoBgAAAAAAAt15FlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAALdehZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAC3XsWWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQAAAAAAAt18FlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAALdfRZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAC3X4WWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQ==",
+    "total": 8058
 }
-]
+```
+2.下一页：
+`https://server/cms/v1/questions?tag=刑事辩护&scroll_id=DnF1ZXJ5VGhlbkZldGNoBgAAAAAAAt15FlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAALdehZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAC3XsWWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQAAAAAAAt18FlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAALdfRZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAC3X4WWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQ==`
+
+返回示例：
+
+```json
+{
+    "questions": [
+        {
+            "_id": "AWIyySuo7YT7ZlJSzHXs",
+            "answers": [
+                "明显不合理的低价，未按规定登记身份证，可能构成掩饰隐瞒犯罪所得罪，也就是通俗的销脏罪，",
+                "不知者不罪。",
+                "你好，不知情的话不构成犯罪的。",
+                "这个归还被收缴的，一般是不构成犯罪的。"
+            ],
+            "question": "人民法律,在不知情的情况下而收购了抢劫来的黄金怎么定罪?",
+            "tag": "刑事辩护",
+            "title": "在不知情的情况下而收购了抢劫来的黄金怎么定罪?"
+        },
+        {
+            "_id": "AWIyySuo7YT7ZlJSzHYn",
+            "answers": [
+                "是否判处死刑与案发时间无关，主要看手段是否残忍、后果是否严重、主观恶意大小，认罪态度、被害人是否谅解等因素。",
+                "要看犯罪的情节、后果和社会影响来定罪量刑的。",
+                "一般是不会的，但是可以判处无期",
+                "一般不会判死刑的",
+                "要看具体的案情。"
+            ],
+            "question": "我97年的杀人了,法律会给我判死刑吗",
+            "tag": "刑事辩护",
+            "title": "我97年的杀人了,法律会给我判死刑吗"
+        }
+    ],
+    "scroll_id": "DnF1ZXJ5VGhlbkZldGNoBgAAAAAAAt15FlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAALdehZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAC3XsWWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQAAAAAAAt18FlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAALdfRZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAC3X4WWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQ==",
+    "total": 8058
+}
 ```
 
 ***
