@@ -1,14 +1,49 @@
+## 语音输入API
+### 接口定义
+
+***
+
+`POST`
+
+* **请求地址：**
+
+`http://dev-foai.foschool.cn/ai/v1/speech/asr`
+
+* **Header：**
+
+| 参数 | 是否必须 | 值 |
+| --- | ------- | -- |
+|Content-Type | 是 | application/json |
+
+* **请求参数：**
+
+| 参数 | 是否必须 | 类型 | 说明 |
+| ---- | ------- | --- | ---- |
+| speech | 否 | string  | 16k采样率语音的二进制数据 ，需要进行base64编码。与len参数连一起使用 |
+| len | 否 | int | 语音数据的字节数，单位字节 |
+
+返回示例：
+
+```json
+{
+   "errcode" : 0,
+   "errmsg" : "ok",
+   "content" : ""
+}
+```
+
+## 对话API
 ### 接口定义
 
 ***
 
 * **请求方式：**
 
-`POST（**HTTPS**）`
+`POST`
 
 * **请求地址：**
 
-`https://server/nlp/v1/chatbot`
+`http://dev-foai.foschool.cn/chat/v1`
 
 * **Header：**
 
@@ -136,7 +171,7 @@ data的具体格式参考以下文档。
 }
 ```
 
-
+## CMS API
 ### 接口定义
 **content management system api**
 
@@ -144,11 +179,11 @@ data的具体格式参考以下文档。
 
 * **请求方式：**
 
-`GET（**HTTPS**）`
+`GET`
 
 * **请求地址：**
 
-`https://server/cms/v1/questions?tag=<tag_string>&reviewed=<reviewed>&scroll_id=<scroll_id>`
+`http://dev-foai.foschool.cn/cms/v1/questions?tag=<tag_string>&reviewed=<reviewed>&scroll_id=<scroll_id>`
 * **说明**
 如果律师review过后，增加reviewed字段，查询逻辑会过滤掉reviewed=true的问题
 分页为深分页，由于条数过多浅分页会造成OOM，深分页不能回退。分页参数scroll_id,默认分页是20，目前不开放修改
@@ -170,7 +205,7 @@ data的具体格式参考以下文档。
 请求示例：
 
 1.初始化：
-`https://server/cms/v1/questions?tag=刑事辩护`
+`http://dev-foai.foschool.cn/cms/v1/questions?tag=刑事辩护`
 
 返回示例：
 
@@ -207,7 +242,7 @@ data的具体格式参考以下文档。
 }
 ```
 2.下一页：
-`https://server/cms/v1/questions?tag=刑事辩护&scroll_id=DnF1ZXJ5VGhlbkZldGNoBgAAAAAAAt15FlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAALdehZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAC3XsWWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQAAAAAAAt18FlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAALdfRZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAC3X4WWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQ==`
+`http://dev-foai.foschool.cn/cms/v1/questions?tag=刑事辩护&scroll_id=DnF1ZXJ5VGhlbkZldGNoBgAAAAAAAt15FlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAALdehZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAC3XsWWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQAAAAAAAt18FlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAALdfRZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAC3X4WWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQ==`
 
 返回示例：
 
@@ -249,11 +284,11 @@ data的具体格式参考以下文档。
 
 * **请求方式：**
 
-`GET（**HTTPS**）`
+`GET`
 
 * **请求地址：**
 
-`https://server/cms/v1/tags`
+`http://dev-foai.foschool.cn/cms/v1/tags`
 
 * **Header：**
 
@@ -266,7 +301,7 @@ data的具体格式参考以下文档。
 | 参数 | 是否必须 | 类型 | 说明 |
 | ---- | ------- | --- | ---- |
 
-请求示例：https://server/cms/v1/tags
+请求示例：http://dev-foai.foschool.cn/cms/v1/tags
 返回示例：
 ```json
 [
@@ -283,7 +318,7 @@ data的具体格式参考以下文档。
 
 * **请求地址：**
 
-`https://server/cms/v1/questions/<_id>`
+`http://dev-foai.foschool.cn/cms/v1/questions/<_id>`
 
 * **Header：**
 
@@ -300,7 +335,7 @@ data的具体格式参考以下文档。
 | updated_tag | 否 | string | 修改后的tag |
 
 请求示例：
-https://server/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
+http://dev-foai.foschool.cn/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
 ```json
 {
 "final_answer": "根据合同约定处理，发生争议不能协商解决，可以申请劳动仲裁。",
