@@ -7,7 +7,7 @@
 
 * **请求地址：**
 
-`http://dev-foai.foschool.cn/ai/v1/speech/asr`
+`http://dev-foai.foschool.cn/ai/speech/asr`
 
 * **Header：**
 
@@ -43,7 +43,7 @@
 
 * **请求地址：**
 
-`http://dev-foai.foschool.cn/chat/v1`
+`http://dev-foai.foschool.cn/chat`
 
 * **Header：**
 
