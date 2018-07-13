@@ -82,12 +82,12 @@ data的具体格式参考以下文档。
 | 参数 | 是否必须 | 类型 | 说明 |
 | ---- | -------- | ---- | ---- |
 | msgtype | 是 | string | 消息类型，此时固定为：instruction |
-| instruction | 是 | int | 指令ID |
+| content | 是 | object | 指令内容 |
 
 ```json
 {
    "msgtype" : "instruction",
-   "instruction" : ""
+   "content" : {"target":"","resource":""}
 }
 ```
 
