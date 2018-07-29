@@ -12,7 +12,7 @@
 
 * **请求地址：**
 
-`http://server.localdomain/cms/v1/questions`
+`http://dev-foai.foschool.cn/cms/v1/questions`
 
 
 * **Header：**
@@ -74,7 +74,7 @@ errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
 
 * **请求地址：**
 
-`http://server.localdomain/cms/v1/questions?topic=<topic_string>&scroll_id=<scroll_id>`
+`http://dev-foai.foschool.cn/cms/v1/questions?topic=<topic_string>&scroll_id=<scroll_id>`
 * **说明**
 分页为深分页，由于条数过多浅分页会造成OOM，深分页不能回退。分页参数scroll_id,默认分页是20，目前不开放修改
 
@@ -94,7 +94,7 @@ errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
 请求示例：
 
 1.初始化：
-`http://server.localdomain/cms/v1/questions?topic=刑事辩护`
+`http://dev-foai.foschool.cn/cms/v1/questions?topic=刑事辩护`
 
 返回示例：
 
@@ -121,7 +121,7 @@ errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
 }
 ```
 2.下一页：
-`http://server.localdomain/cms/v1/questions?topic=刑事辩护&scroll_id=DnF1ZXJ5VGhlbkZldGNoBgAAAAAAAt15FlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAALdehZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAC3XsWWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQAAAAAAAt18FlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAALdfRZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAC3X4WWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQ==`
+`http://dev-foai.foschool.cn/cms/v1/questions?topic=刑事辩护&scroll_id=DnF1ZXJ5VGhlbkZldGNoBgAAAAAAAt15FlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAALdehZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAC3XsWWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQAAAAAAAt18FlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAALdfRZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAC3X4WWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQ==`
 
 返回示例：
 
@@ -157,7 +157,7 @@ errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
 
 * **请求地址：**
 
-`http://server.localdomain/cms/v1/topics`
+`http://dev-foai.foschool.cn/cms/v1/topics`
 
 * **Header：**
 
@@ -170,7 +170,7 @@ errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
 | 参数 | 是否必须 | 类型 | 说明 |
 | ---- | ------- | --- | ---- |
 
-请求示例：http://server.localdomain/cms/v1/topics
+请求示例：http://dev-foai.foschool.cn/cms/v1/topics
 返回示例：
 ```json
 [
@@ -187,7 +187,7 @@ errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
 
 * **请求地址：**
 
-`http://server.localdomain/cms/v1/questions/<_id>`
+`http://dev-foai.foschool.cn/cms/v1/questions/<_id>`
 
 * **Header：**
 
@@ -216,7 +216,7 @@ errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
 | answer | 是 | string | answer |
 | question | 是 | string | question |
 
-请求示例：http://server.localdomain/cms/v1/questions/AWTk052eH5zGG77qDcj8
+请求示例：http://dev-foai.foschool.cn/cms/v1/questions/AWTk052eH5zGG77qDcj8
 ```
 ```
 返回示例：
@@ -242,7 +242,7 @@ errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
 
 * **请求地址：**
 
-`http://server.localdomain/cms/v1/questions/<_id>`
+`http://dev-foai.foschool.cn/cms/v1/questions/<_id>`
 
 * **Header：**
 
@@ -268,7 +268,7 @@ errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
 
 
 请求示例：
-http://server.localdomain/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
+http://dev-foai.foschool.cn/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
 ```json
 {
       "answer": "根据合同约定处理，发生争议不能协商解决，可以申请劳动仲裁。"
@@ -285,7 +285,7 @@ http://server.localdomain/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
 
 * **请求地址：**
 
-`http://server.localdomain/cms/v1/laws`
+`http://dev-foai.foschool.cn/cms/v1/laws`
 
 
 * **Header：**
@@ -345,7 +345,7 @@ http://server.localdomain/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
 
 * **请求地址：**
 
-`http://server.localdomain/cms/v1/laws?question=<question_string>&answer=<answer_string>&scroll_id=<scroll_id>`
+`http://dev-foai.foschool.cn/cms/v1/laws?question=<question_string>&answer=<answer_string>&scroll_id=<scroll_id>`
 * **说明**
 分页为深分页，由于条数过多浅分页会造成OOM，深分页不能回退。分页参数scroll_id,默认分页单页条数是50，目前不开放修改
 
@@ -366,7 +366,7 @@ http://server.localdomain/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
 请求示例：
 
 1.初始化：
-`http://server.localdomain/cms/v1/laws?question=婚姻法`
+`http://dev-foai.foschool.cn/cms/v1/laws?question=婚姻法`
 
 返回示例：
 
@@ -394,7 +394,7 @@ http://server.localdomain/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
 }
 ```
 2.下一页：
-`http://server.localdomain/cms/v1/laws?question=婚姻法&scroll_id=DnF1ZXJ5VGhlbkZldGNoBQAAAAAALpbrFlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAC6W7RZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAuluwWWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQAAAAAALpbuFlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAC6W7xZaRi0zc0JTRFRVLUViemNQa2pEalVB`
+`http://dev-foai.foschool.cn/cms/v1/laws?question=婚姻法&scroll_id=DnF1ZXJ5VGhlbkZldGNoBQAAAAAALpbrFlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAC6W7RZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAuluwWWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQAAAAAALpbuFlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAC6W7xZaRi0zc0JTRFRVLUViemNQa2pEalVB`
 
 返回示例：
 
@@ -425,7 +425,7 @@ http://server.localdomain/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
 
 * **请求地址：**
 
-`http://server.localdomain/cms/v1/laws/<_id>`
+`http://dev-foai.foschool.cn/cms/v1/laws/<_id>`
 
 * **Header：**
 
@@ -454,7 +454,7 @@ http://server.localdomain/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
 | answer | 是 | string | answer |
 | question | 是 | string | question |
 
-请求示例：http://server.localdomain/cms/v1/laws/AWTk052eH5zGG77qDcj8
+请求示例：http://dev-foai.foschool.cn/cms/v1/laws/AWTk052eH5zGG77qDcj8
 ```
 ```
 返回示例：
@@ -478,7 +478,7 @@ http://server.localdomain/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
 
 * **请求地址：**
 
-`http://server.localdomain/cms/v1/laws/<_id>`
+`http://dev-foai.foschool.cn/cms/v1/laws/<_id>`
 
 * **Header：**
 
@@ -502,7 +502,7 @@ http://server.localdomain/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
 
 
 请求示例：
-http://server.localdomain/cms/v1/law/AWTk052eH5zGG77qDcj8
+http://dev-foai.foschool.cn/cms/v1/law/AWTk052eH5zGG77qDcj8
 ```json
 {
      "answer": "人民法院审理民事案件，必须以事实为根据，以法律为准绳。",
