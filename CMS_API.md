@@ -1,7 +1,8 @@
-## CMS API
-### 接口定义
+# CMS API
+## 接口定义
 **content management system api**
 
+### 法律问题相关API
 ***
 ***添加问题***
 
@@ -273,6 +274,7 @@ http://server.localdomain/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
       "answer": "根据合同约定处理，发生争议不能协商解决，可以申请劳动仲裁。"
 }
 ```
+### 知识库相关API
 
 ***
 ***增加法律问题***
@@ -416,7 +418,7 @@ http://server.localdomain/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
 ```
 
 ***
-***通过ID查询问题***
+***通过ID查询法律问题***
 * **请求方式：**
 
 `GET`
