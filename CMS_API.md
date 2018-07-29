@@ -29,6 +29,11 @@
 | question | 是  | string | 问题 |
 | answer | 是  | string | 答案 |
 
+返回参数：
+参数	是否必须	类型	说明
+errcode	是	int	有结果返回0，非0则没有结果返回
+errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
+
 请求示例：
 
 ```json
@@ -171,6 +176,61 @@
 "劳动纠纷",
 "婚姻家庭"
 ]
+```
+
+***
+***通过ID查询问题***
+* **请求方式：**
+
+`GET`
+
+* **请求地址：**
+
+`http://server.localdomain/cms/v1/questions/<_id>`
+
+* **Header：**
+
+| 参数 | 是否必须 | 值 |
+| --- | ------- | -- |
+|Content-Type | 是 | application/json |
+
+* **请求参数：**
+
+| 参数 | 是否必须 | 类型 | 说明 |
+| ---- | ------- | --- | ---- |
+
+* **返回参数：**
+
+| 参数 | 是否必须 | 类型 | 说明 |
+| ---- | ------- | --- | ---- |
+| errcode | 是 | int | 有结果返回0，非0则没有结果返回 |
+| errmsg | 是 | string | errcode为0时返回ok，其他情况返回异常信息 |
+| data | 否 | dict | errcode为0时返回查询结果 |
+
+* **data说明：**
+
+| 参数 | 是否必须 | 类型 | 说明 |
+| ---- | ------- | --- | ---- |
+| _id | 是 | string | 返回结果ID |
+| answer | 是 | string | answer |
+| question | 是 | string | question |
+
+请求示例：http://server.localdomain/cms/v1/questions/AWTk052eH5zGG77qDcj8
+```
+```
+返回示例：
+```json
+{
+    "data": {
+            "_id": "AWThU-NhH5zGG77qCt8W",
+            "answer": "可以让对方起诉。",
+            "question": "您好！在2011年2月份前妻按揭买了一套新住房，户名是她，首付是岳父给的钱，办理银行贷款时我也签了字。在当年4月份她提出离婚，我同意离了婚，当时在离婚协议书上说明房子是属于她父亲的。就一直没有联系，直到前几天，她说要卖掉房子要我去签字，我没去理她，她就说去法院起诉我。不知道我有没有法律义务去给她卖房签字，如我一直不理睬可要承担什么法律责任？",
+            "title": "房产纠纷起诉怎么办？",
+            "topic": "房产纠纷"
+    },
+    "errcode": 0,
+    "errmsg": "ok"
+}
 ```
 
 ***
@@ -356,7 +416,7 @@ http://server.localdomain/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
 ```
 
 ***
-***查询问题领域***
+***通过ID查询问题***
 * **请求方式：**
 
 `GET`
