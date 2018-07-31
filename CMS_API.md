@@ -150,7 +150,8 @@ errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
 
 ***
 ***列出所有问题主题***
-读取时间比较长。建议读取一次，缓存在本地
+* **说明**
+只返回预先定义的几种主题，用户只能选取其中的值来修改原有的主题
 * **请求方式：**
 
 `GET`
@@ -274,6 +275,59 @@ http://dev-foai.foschool.cn/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
       "answer": "根据合同约定处理，发生争议不能协商解决，可以申请劳动仲裁。"
 }
 ```
+
+返回示例：
+```json
+{
+    "errcode": 0,
+    "errmsg": "ok"
+}
+```
+
+
+***
+***删除问题***
+* **请求方式：**
+
+`DELETE（**HTTPS**）`
+
+* **请求地址：**
+
+`http://dev-foai.foschool.cn/cms/v1/questions/<_id>`
+
+* **Header：**
+
+| 参数 | 是否必须 | 值 |
+| --- | ------- | -- |
+|Content-Type | 是 | application/json |
+
+* **body：**
+
+| 参数 | 是否必须 | 类型 | 说明 |
+| ---- | ------- | --- | ---- |
+
+
+* **返回参数：**
+
+| 参数 | 是否必须 | 类型 | 说明 |
+| ---- | ------- | --- | ---- |
+| errcode | 是 | int | 有结果返回0，非0则没有结果返回 |
+| errmsg | 是 | string | errcode为0时返回ok，其他情况返回异常信息 |
+
+
+请求示例：
+http://dev-foai.foschool.cn/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
+
+
+返回示例：
+```json
+{
+    "errcode": 0,
+    "errmsg": "ok"
+}
+```
+
+
 ### 知识库相关API
 
 ***
@@ -374,19 +428,14 @@ http://dev-foai.foschool.cn/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
 {
     "questions": [
         {
-            "_id": "AWTk06DWH5zGG77qDdz5",
-            "answer": "夫妻有互相扶养的义务。一方不履行扶养义务时，需要扶养的一方，有要求对方付给扶养费的权利。",
-            "question": "讲一下婚姻法第二十条"
+            "_id": "AWTxME6ZH5zGG77qDeYv",
+            "answer": "对简单的民事案件，原告可以口头起诉。当事人双方可以同时到基层人民法院或者它派出的法庭，请求解决纠纷。基层人民法院或者它派出的法庭可以当即审理，也可以另定日期审理。",
+            "question": "民事诉讼法第一百五十八条####||民事诉讼法第一百五十八条是什么####||讲一下民事诉讼法第一百五十八条"
         },
         {
-            "_id": "AWTk06DWH5zGG77qDd0P",
-            "answer": "有负担能力的祖父母、外祖父母，对于父母已经死亡或父母无力抚养的未成年的孙子女、外孙子女，有抚养的义务。有负担能力的孙子女、外孙子女，对于子女已经死亡或子女无力赡养的祖父母、外祖父母，有赡养的义务。",
-            "question": "婚姻法第二十八条"
-        },
-        {
-            "_id": "AWTk06DWH5zGG77qDd0X",
-            "answer": "子女应当尊重父母的婚姻权利，不得干涉父母再婚以及婚后的生活。子女对父母的赡养义务，不因父母的婚姻关系变化而终止。",
-            "question": "讲一下婚姻法第三十条"
+            "_id": "AWTxME6ZH5zGG77qDeYz",
+            "answer": "基层人民法院和它派出的法庭审理符合本法第一百五十七条第一款规定的简单的民事案件，标的额为各省、自治区、直辖市上年度就业人员年平均工资百分之三十以下的，实行一审终审。",
+            "question": "民事诉讼法第一百六十二条####||民事诉讼法第一百六十二条是什么####||讲一下民事诉讼法第一百六十二条"
         }
     ],
     "scroll_id": "DnF1ZXJ5VGhlbkZldGNoBQAAAAAALpbrFlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAC6W7RZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAuluwWWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQAAAAAALpbuFlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAC6W7xZaRi0zc0JTRFRVLUViemNQa2pEalVB",
@@ -401,15 +450,15 @@ http://dev-foai.foschool.cn/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
 ```json
 {
     "questions": [
-        {
-            "_id": "AWTk06DWH5zGG77qDd0M",
-            "answer": "继父母与继子女间，不得虐待或歧视。继父或继母和受其抚养教育的继子女间的权利和义务，适用本法对父母子女关系的有关规定。",
-            "question": "婚姻法第二十七条"
+         {
+            "_id": "AWTxME6ZH5zGG77qDeXy",
+            "answer": "调解达成协议，人民法院应当制作调解书。调解书应当写明诉讼请求、案件的事实和调解结果。调解书由审判人员、书记员署名，加盖人民法院印章，送达双方当事人。调解书经双方当事人签收后，即具有法律效力。",
+            "question": "民事诉讼法第九十七条####||民事诉讼法第九十七条是什么####||讲一下民事诉讼法第九十七条"
         },
         {
-            "_id": "AWTk06DWH5zGG77qDd0b",
-            "answer": "男女一方要求离婚的，可由有关部门进行调解或直接向人民法院提出离婚诉讼。人民法院审理离婚案件，应当进行调解；如感情确已破裂，调解无效，应准予离婚。有下列情形之一，调解无效的，应准予离婚：（一）重婚或有配偶者与他人同居的；（二）实施家庭暴力或虐待、遗弃家庭成员的；（三）有赌博、吸毒等恶习屡教不改的；（四）因感情不和分居满二年的；（五）其他导致夫妻感情破裂的情形。一方被宣告失踪，另一方提出离婚诉讼的，应准予离婚。",
-            "question": "婚姻法第三十二条"
+            "_id": "AWTxME6ZH5zGG77qDeX0",
+            "answer": "调解未达成协议或者调解书送达前一方反悔的，人民法院应当及时判决。",
+            "question": "民事诉讼法第九十九条####||民事诉讼法第九十九条是什么####||讲一下民事诉讼法第九十九条"
         }
     ],
     "scroll_id": "DnF1ZXJ5VGhlbkZldGNoBQAAAAAALpbrFlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAC6W7RZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAuluwWWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQAAAAAALpbuFlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAC6W7xZaRi0zc0JTRFRVLUViemNQa2pEalVB",
@@ -454,16 +503,16 @@ http://dev-foai.foschool.cn/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
 | answer | 是 | string | answer |
 | question | 是 | string | question |
 
-请求示例：http://dev-foai.foschool.cn/cms/v1/laws/AWTk052eH5zGG77qDcj8
+请求示例：http://dev-foai.foschool.cn/cms/v1/laws/AWTxMFAIH5zGG77qDewp
 ```
 ```
 返回示例：
 ```json
 {
     "data": {
-        "_id": "AWTk052eH5zGG77qDcj8",
-        "answer": "人民法院审理民事案件，必须以事实为根据，以法律为准绳。",
-        "question": "民事诉讼法第七条"
+        "_id": "AWTxMFAIH5zGG77qDewp",
+        "answer": "《中华人民共和国婚姻法 》全文共分为6章，包括总则、结婚、 家庭关系、离婚、救助措施与法律责任、附则，共51条。",
+        "question": "婚姻法是什么####||婚姻法####||说一说婚姻法####||讲一下婚姻法"
     },
     "errcode": 0,
     "errmsg": "ok"
@@ -509,6 +558,48 @@ http://dev-foai.foschool.cn/cms/v1/law/AWTk052eH5zGG77qDcj8
      "question": "民事诉讼法第七条"
 }
 ```
+
+返回示例：
+```json
+{
+    "errcode": 0,
+    "errmsg": "ok"
+}
+```
+
+***
+***删除法律条文***
+* **请求方式：**
+
+`DELETE（**HTTPS**）`
+
+* **请求地址：**
+
+`http://dev-foai.foschool.cn/cms/v1/laws/<_id>`
+
+* **Header：**
+
+| 参数 | 是否必须 | 值 |
+| --- | ------- | -- |
+|Content-Type | 是 | application/json |
+
+* **body：**
+
+| 参数 | 是否必须 | 类型 | 说明 |
+| ---- | ------- | --- | ---- |
+
+
+* **返回参数：**
+
+| 参数 | 是否必须 | 类型 | 说明 |
+| ---- | ------- | --- | ---- |
+| errcode | 是 | int | 有结果返回0，非0则没有结果返回 |
+| errmsg | 是 | string | errcode为0时返回ok，其他情况返回异常信息 |
+
+
+请求示例：
+http://dev-foai.foschool.cn/cms/v1/law/AWTk052eH5zGG77qDcj8
+
 
 返回示例：
 ```json
