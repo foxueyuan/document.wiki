@@ -58,6 +58,7 @@
 | sid | 否 | int | 初次会话不用提供，默认-1 |
 | text | 否 | string | 待分析文本 |
 | speech | 否 | string  | 16k采样率语音的二进制数据 ，需要进行base64编码。与len参数连一起使用 |
+| source | 否 | int | 0：虚拟机器人 1：实体机器人 默认：0 |
 | len | 否 | int | 语音数据的字节数，单位字节 |
 
 `text与speech必须选择一种`
