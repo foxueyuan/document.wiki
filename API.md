@@ -91,6 +91,23 @@ data的具体格式参考以下文档。
    "content" : {"target":"","resource":""}
 }
 ```
+`content`
+
+| 参数 | 是否必须 | 类型 | 说明 |
+| ---- | -------- | ---- | ---- |
+| action | 是 | string | redirect:页面跳转 system:系统指令 shop:商城检索 |
+| resource | 是 | object/string | 详细指令 |
+
+```json
+{"action":"redirect","resource":{"link_type":20,"category_id":6,"extra_params":{},"in_app":0}}
+{"action":"system","resource":"VOLUME_UP"}
+{"action":"system","resource":"VOLUME_DOWN"}
+{"action":"system","resource":"PLAY"}
+{"action":"system","resource":"STOP"}
+{"action":"system","resource":"PAUSE"}
+{"action":"shop","resource":"法商三步曲"}
+```
+
 
 ### 文本消息
 
