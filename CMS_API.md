@@ -77,6 +77,10 @@ errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
 `http://dev-foai.foschool.cn/cms/v1/questions?topic=<topic_string>&scroll_id=<scroll_id>`
 * **说明**
 分页为深分页，由于条数过多浅分页会造成OOM，深分页不能回退。分页参数scroll_id,默认分页是20，目前不开放修改
+分页数据缓存10分钟，10分钟之后重新缓存，在10分钟之内编辑的数据不能被查询到。
+1. step1 初始化 获取到 scroll_id
+2. step2 查询 传入scroll_id
+3. step3 查询到最后返回[] 并销毁 scroll_id
 
 * **Header：**
 
@@ -144,6 +148,18 @@ errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
         }
     ],
     "scroll_id": "DnF1ZXJ5VGhlbkZldGNoBgAAAAAAAt15FlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAALdehZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAC3XsWWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQAAAAAAAt18FlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAALdfRZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAC3X4WWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQ==",
+    "total": 8058
+}
+```
+3.结束：
+`http://dev-foai.foschool.cn/cms/v1/questions?topic=刑事辩护&scroll_id=DnF1ZXJ5VGhlbkZldGNoBgAAAAAAAt15FlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAALdehZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAC3XsWWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQAAAAAAAt18FlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAALdfRZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAC3X4WWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQ==`
+
+返回示例：
+
+```json
+{
+    "questions": [],
+    "scroll_id": "",
     "total": 8058
 }
 ```
@@ -398,7 +414,8 @@ http://dev-foai.foschool.cn/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
 
 `http://dev-foai.foschool.cn/cms/v1/laws?question=<question_string>&answer=<answer_string>&scroll_id=<scroll_id>`
 * **说明**
-分页为深分页，由于条数过多浅分页会造成OOM，深分页不能回退。分页参数scroll_id,默认分页单页条数是50，目前不开放修改
+分页为深分页，由于条数过多浅分页会造成OOM，深分页不能回退。分页参数scroll_id,默认分页单页条数是20，目前不开放修改，缓存失效5分钟
+获取数据步骤和问答库相同
 
 * **Header：**
 
@@ -459,6 +476,19 @@ http://dev-foai.foschool.cn/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
         }
     ],
     "scroll_id": "DnF1ZXJ5VGhlbkZldGNoBQAAAAAALpbrFlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAC6W7RZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAuluwWWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQAAAAAALpbuFlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAC6W7xZaRi0zc0JTRFRVLUViemNQa2pEalVB",
+    "total": 160
+}
+```
+
+3.结束：
+`http://dev-foai.foschool.cn/cms/v1/laws?question=婚姻法&scroll_id=DnF1ZXJ5VGhlbkZldGNoBQAAAAAALpbrFlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAC6W7RZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAuluwWWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQAAAAAALpbuFlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAC6W7xZaRi0zc0JTRFRVLUViemNQa2pEalVB`
+
+返回示例：
+
+```json
+{
+    "questions": [],
+    "scroll_id": ",
     "total": 160
 }
 ```
