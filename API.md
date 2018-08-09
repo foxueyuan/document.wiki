@@ -100,12 +100,12 @@ data的具体格式参考以下文档。
 
 ```json
 {"action":"redirect","resource":{"link_type":20,"category_id":6,"extra_params":{},"in_app":0}}
-{"action":"system","resource":"VOLUME_UP"}
-{"action":"system","resource":"VOLUME_DOWN"}
-{"action":"system","resource":"PLAY"}
-{"action":"system","resource":"STOP"}
-{"action":"system","resource":"PAUSE"}
-{"action":"shop","resource":"法商三步曲"}
+{"action":"system","resource":{"operation":"VOLUME_UP"}}
+{"action":"system","resource":{"operation":"VOLUME_DOWN"}}
+{"action":"system","resource":{"operation":"PLAY"}}
+{"action":"system","resource":{"operation":"STOP"}}
+{"action":"system","resource":{"operation":"PAUSE"}}
+{"action":"shop","resource":{"keyword":"法商三步曲"}}
 ```
 
 
