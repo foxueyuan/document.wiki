@@ -88,7 +88,7 @@ data的具体格式参考以下文档。
 ```json
 {
    "msgtype" : "instruction",
-   "content" : {"target":"","resource":""}
+   "content" : {"action":"","resource":""}
 }
 ```
 `content`
