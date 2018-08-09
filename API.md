@@ -119,7 +119,7 @@ data的具体格式参考以下文档。
 ```json
 {
    "msgtype" : "text",
-   "content" : ""
+   "content" : {"text": ""}
 }
 ```
 
@@ -133,7 +133,7 @@ data的具体格式参考以下文档。
 ```json
 {
    "msgtype" : "voice",
-   "voiceurl" : ""
+   "content" : {"voiceurl" : ""}
 }
 ```
 
@@ -149,13 +149,15 @@ data的具体格式参考以下文档。
 
 ```json
 {
-   "msgtype" : "video",
-   "video" : {
-        "url" : "",
-        "picurl" : "",
-        "title" : "",
-        "description" : ""
-   }
+    "msgtype" : "video",
+    "content" : {
+        "video" : {
+            "url" : "",
+            "picurl" : "",
+            "title" : "",
+            "description" : ""
+        }
+    }
 }
 ```
 
@@ -173,18 +175,19 @@ data的具体格式参考以下文档。
 
 ```json
 {
-   "msgtype" : "news",
-   "agentid" : 1,
-   "news" : {
-       "articles" : [
-           {
-               "title" : "",
-               "description" : "",
-               "url" : "",
-               "picurl" : "",
-               "btntxt":"更多"
-           }
-        ]
+    "msgtype" : "news",
+    "content" : {
+        "news" : {
+            "articles" : [
+                {
+                    "title" : "",
+                    "description" : "",
+                    "url" : "",
+                    "picurl" : "",
+                    "btntxt":"更多"
+                }
+            ]
+        }
    }
 }
 ```
