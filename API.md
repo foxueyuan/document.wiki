@@ -105,6 +105,10 @@ data的具体格式参考以下文档。
 {"action":"system","resource":{"operation":"PLAY"}}
 {"action":"system","resource":{"operation":"STOP"}}
 {"action":"system","resource":{"operation":"PAUSE"}}
+{"action":"system","resource":{"operation":"PLAY_PREV"}}
+{"action":"system","resource":{"operation":"PLAY_NEXT"}}
+{"action":"system","resource":{"operation":"PLAY_ON_LOOP"}}
+{"action":"system","resource":{"operation":"PLAY_IN_ORDER"}}
 {"action":"shop","resource":{"keyword":"法商三步曲"}}
 ```
 
