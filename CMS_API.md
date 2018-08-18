@@ -74,7 +74,7 @@ errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
 
 * **请求地址：**
 
-`http://dev-foai.foschool.cn/cms/v1/questions?topic=<topic_string>&scroll_id=<scroll_id>`
+`http://dev-foai.foschool.cn/cms/v1/questions?topic=<topic_string>&title=<title_string>&question=<question_string>&answer=<answer_string>&scroll_id=<scroll_id>`
 * **说明**
 分页为深分页，由于条数过多浅分页会造成OOM，深分页不能回退。分页参数scroll_id,默认分页是20，目前不开放修改
 分页数据缓存10分钟，10分钟之后重新缓存，在10分钟之内编辑的数据不能被查询到。
@@ -93,6 +93,9 @@ errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
 | 参数 | 是否必须 | 类型 | 说明 |
 | ---- | ------- | --- | ---- |
 | topic | 否 | string | 问题类型 |
+| title | 否 | string | 问题标题 |
+| question | 否 | string | 问题问句|
+| answer | 否 | string | 问题答案 |
 | scroll_id | 否 | string | 用作ES分页，第一次请求时不需要加此参数，下一页开始每次都需要加上该属性|
 
 请求示例：
