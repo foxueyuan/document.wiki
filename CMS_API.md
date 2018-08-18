@@ -168,35 +168,6 @@ errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
 ```
 
 ***
-***列出所有问题主题***
-* **说明**
-只返回预先定义的10种主题，用户只能选取其中的值来修改原有的主题
-* **请求方式：**
-
-`GET`
-
-* **请求地址：**
-
-`http://dev-foai.foschool.cn/cms/v1/topics`
-
-* **Header：**
-
-| 参数 | 是否必须 | 值 |
-| --- | ------- | -- |
-|Content-Type | 是 | application/json |
-
-* **请求参数：**
-
-| 参数 | 是否必须 | 类型 | 说明 |
-| ---- | ------- | --- | ---- |
-
-请求示例：http://dev-foai.foschool.cn/cms/v1/topics
-返回示例：
-```json
-["婚姻家事", "员工纠纷", "交通事故", "企业人事", "民间借贷", "公司财税", "房产纠纷", "知识产权", "刑事犯罪", "消费维权"]
-```
-
-***
 ***通过ID查询问题***
 * **请求方式：**
 
@@ -342,6 +313,288 @@ http://dev-foai.foschool.cn/cms/v1/questions/AWIyuqeG7YT7ZlJSzFnD
     "errmsg": "ok"
 }
 ```
+
+
+
+### 问答库主题API
+***
+***添加主题***
+
+* **请求方式：**
+
+`POST`
+
+* **请求地址：**
+
+`http://dev-foai.foschool.cn/cms/v1/topics`
+
+
+* **Header：**
+
+| 参数 | 是否必须 | 值 |
+| --- | ------- | -- |
+|Content-Type | 是 | application/json |
+
+* **请求参数：**
+
+| 参数 | 是否必须 | 类型 | 说明 |
+| ---- | ------- | --- | ---- |
+| topic | 是 | string | 问题领域 |
+
+返回参数：
+参数	是否必须	类型	说明
+errcode	是	int	有结果返回0，非0则没有结果返回
+errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
+
+请求示例：
+POST http://dev-foai.foschool.cn/cms/v1/topics
+```json
+{
+    "topics": [
+        {
+            "topic": "婚姻家事"
+        },{
+            "topic": "员工纠纷"
+        },{
+            "topic": "交通事故"
+        },{
+            "topic": "企业人事"
+        },{
+            "topic": "民间借贷"
+        },{
+            "topic": "公司财税"
+        },{
+            "topic": "房产纠纷"
+        },{
+            "topic": "知识产权"
+        },{
+            "topic": "刑事犯罪"
+        },{
+            "topic": "消费维权"
+        }
+    ]
+}
+```
+
+返回示例：
+```json
+{
+    "errcode": 0,
+    "errmsg": "ok"
+}
+```
+
+***
+***列出所有问题主题***
+* **请求方式：**
+
+`GET`
+
+* **请求地址：**
+
+`http://dev-foai.foschool.cn/cms/v1/topics`
+
+* **Header：**
+
+| 参数 | 是否必须 | 值 |
+| --- | ------- | -- |
+|Content-Type | 是 | application/json |
+
+* **请求参数：**
+
+| 参数 | 是否必须 | 类型 | 说明 |
+| ---- | ------- | --- | ---- |
+
+请求示例：GET http://dev-foai.foschool.cn/cms/v1/topics
+
+
+返回示例：
+```json
+[
+    {
+        "_id": "AWVOQmoWH5zGG77qDgM6",
+        "topic": "知识产权"
+    },
+    {
+        "_id": "AWVOQmoWH5zGG77qDgM0",
+        "topic": "员工纠纷"
+    },
+    {
+        "_id": "AWVOQmoWH5zGG77qDgM1",
+        "topic": "交通事故"
+    },
+    {
+        "_id": "AWVOQmoWH5zGG77qDgMz",
+        "topic": "婚姻家事"
+    },
+    {
+        "_id": "AWVOQmoWH5zGG77qDgM2",
+        "topic": "企业人事"
+    },
+    {
+        "_id": "AWVOQmoWH5zGG77qDgM4",
+        "topic": "公司财税"
+    },
+    {
+        "_id": "AWVOQmoWH5zGG77qDgM3",
+        "topic": "民间借贷"
+    },
+    {
+        "_id": "AWVOQmoWH5zGG77qDgM5",
+        "topic": "房产纠纷"
+    },
+    {
+        "_id": "AWVOQmoWH5zGG77qDgM7",
+        "topic": "刑事犯罪"
+    },
+    {
+        "_id": "AWVOQmoWH5zGG77qDgM8",
+        "topic": "消费维权"
+    }
+]
+```
+
+***
+***通过ID查询主题***
+* **请求方式：**
+
+`GET`
+
+* **请求地址：**
+
+`http://dev-foai.foschool.cn/cms/v1/topics/<_id>`
+
+* **Header：**
+
+| 参数 | 是否必须 | 值 |
+| --- | ------- | -- |
+|Content-Type | 是 | application/json |
+
+* **请求参数：**
+
+| 参数 | 是否必须 | 类型 | 说明 |
+| ---- | ------- | --- | ---- |
+
+* **返回参数：**
+
+| 参数 | 是否必须 | 类型 | 说明 |
+| ---- | ------- | --- | ---- |
+| errcode | 是 | int | 有结果返回0，非0则没有结果返回 |
+| errmsg | 是 | string | errcode为0时返回ok，其他情况返回异常信息 |
+| data | 否 | dict | errcode为0时返回查询结果 |
+
+* **data说明：**
+
+| 参数 | 是否必须 | 类型 | 说明 |
+| ---- | ------- | --- | ---- |
+| _id | 是 | string | 返回结果ID |
+| topic | 是 | string | 返回主题 |
+
+请求示例：http://dev-foai.foschool.cn/cms/v1/topics/AWVOQmoWH5zGG77qDgM0
+```
+```
+返回示例：
+```json
+{
+    "data": {
+        "_id": "AWVOQmoWH5zGG77qDgM0",
+        "topic": "员工纠纷"
+    },
+    "errcode": 0,
+    "errmsg": "ok"
+}
+
+```
+
+***
+***修改主题***
+* **请求方式：**
+
+`POST（**HTTPS**）`
+
+* **请求地址：**
+
+`http://dev-foai.foschool.cn/cms/v1/topics/<_id>`
+
+* **Header：**
+
+| 参数 | 是否必须 | 值 |
+| --- | ------- | -- |
+|Content-Type | 是 | application/json |
+
+* **body：**
+
+| 参数 | 是否必须 | 类型 | 说明 |
+| ---- | ------- | --- | ---- |
+| topic | 否 | string | 问题领域 |
+
+* **返回参数：**
+
+| 参数 | 是否必须 | 类型 | 说明 |
+| ---- | ------- | --- | ---- |
+| errcode | 是 | int | 有结果返回0，非0则没有结果返回 |
+| errmsg | 是 | string | errcode为0时返回ok，其他情况返回异常信息 |
+
+
+请求示例：
+POST http://dev-foai.foschool.cn/cms/v1/topics/AWIyuqeG7YT7ZlJSzFnD
+```json
+{
+      "topic": "婚姻问题"
+}
+```
+
+返回示例：
+```json
+{
+    "errcode": 0,
+    "errmsg": "ok"
+}
+```
+
+
+***
+***删除主题***
+* **请求方式：**
+
+`DELETE（**HTTPS**）`
+
+* **请求地址：**
+
+`http://dev-foai.foschool.cn/cms/v1/topics/<_id>`
+
+* **Header：**
+
+| 参数 | 是否必须 | 值 |
+| --- | ------- | -- |
+|Content-Type | 是 | application/json |
+
+* **body：**
+
+| 参数 | 是否必须 | 类型 | 说明 |
+| ---- | ------- | --- | ---- |
+
+
+* **返回参数：**
+
+| 参数 | 是否必须 | 类型 | 说明 |
+| ---- | ------- | --- | ---- |
+| errcode | 是 | int | 有结果返回0，非0则没有结果返回 |
+| errmsg | 是 | string | errcode为0时返回ok，其他情况返回异常信息 |
+
+
+请求示例：
+DELETE http://dev-foai.foschool.cn/cms/v1/topics/AWIyuqeG7YT7ZlJSzFnD
+
+
+返回示例：
+```json
+{
+    "errcode": 0,
+    "errmsg": "ok"
+}
+```
+
 
 
 ### 知识库相关API
