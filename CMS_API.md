@@ -1,4 +1,33 @@
 # CMS API
+
+## 目录
+1. 问答库
+2. 主题
+3. 知识库
+
+## 问答库&知识库 线上资源对象结构
+```json
+{
+    "_id": "",
+    "title": "",
+    "topic": [],
+    "question": [],
+    "answer": ""
+}
+```
+or
+
+```json
+{
+    "_id": "",
+    "title": "",
+    "topic": "",
+    "question": "",
+    "answer": ""
+}
+```
+
+
 ## 接口定义
 **content management system api**
 
@@ -41,9 +70,9 @@ errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
 {
     "questions": [
         {
-            "topic": "刑事辩护",
+            "topic": ["刑事辩护","民事诉讼"],
             "title": "故意杀人罪.我想知道他们能判多少年？",
-            "question": "我的朋友几个人喝了酒打架把人打死现在自首一个被抓一个其他都在逃，我想知道他们能判多少年？",
+            "question": ["我的朋友几个人喝了酒打架把人打死现在自首一个被抓一个其他都在逃，我想知道他们能判多少年","喝了酒打架把人打死能判多少年"],
             "answer": "故意杀人的，处死刑、无期徒刑或者十年以上有期徒刑；情节较轻的，处三年以上十年以下有期徒刑"  
         },
         {
@@ -621,8 +650,8 @@ DELETE http://dev-foai.foschool.cn/cms/v1/topics/AWIyuqeG7YT7ZlJSzFnD
 
 | 参数 | 是否必须 | 类型 | 说明 |
 | ---- | ------- | --- | ---- |
-| topic | 是 | string | 问题领域 |
-| question | 是  | string | 问题 |
+| title | 是 | string | 问题标题 |
+| question | 是  | array | 问题 example:["问题1","问题2"] |
 | answer | 是  | string | 答案 |
 
 * **返回参数：**
@@ -639,11 +668,11 @@ DELETE http://dev-foai.foschool.cn/cms/v1/topics/AWIyuqeG7YT7ZlJSzFnD
     "questions": [
        {
             "answer": "离婚后，男女双方自愿恢复夫妻关系的，必须到婚姻登记机关进行复婚登记。",
-            "question": "你知道婚姻法第三十五条吗"
+            "question": ["你知道婚姻法第三十五条吗"]
         },
         {
             "answer": "离婚后，一方抚养的子女，另一方应负担必要的生活费和教育费的一部或全部，负担费用的多少和期限的长短，由双方协议；协议不成时，由人民法院判决。关于子女生活费和教育费的协议或判决，不妨碍子女在必要时向父母任何一方提出超过协议或判决原定数额的合理要求。",
-            "question": "我想知道婚姻法第三十七条是什么"
+            "question": ["我想知道婚姻法第三十七条是什么"]
         },
     ]
 }
@@ -668,7 +697,7 @@ DELETE http://dev-foai.foschool.cn/cms/v1/topics/AWIyuqeG7YT7ZlJSzFnD
 
 * **请求地址：**
 
-`http://dev-foai.foschool.cn/cms/v1/laws?question=<question_string>&answer=<answer_string>&scroll_id=<scroll_id>`
+`http://dev-foai.foschool.cn/cms/v1/laws?title=<title_string>&question=<question_string>&answer=<answer_string>&scroll_id=<scroll_id>`
 * **说明**
 分页为深分页，由于条数过多浅分页会造成OOM，深分页不能回退。分页参数scroll_id,默认分页单页条数是20，目前不开放修改，缓存失效5分钟
 获取数据步骤和问答库相同
@@ -683,7 +712,8 @@ DELETE http://dev-foai.foschool.cn/cms/v1/topics/AWIyuqeG7YT7ZlJSzFnD
 
 | 参数 | 是否必须 | 类型 | 说明 |
 | ---- | ------- | --- | ---- |
-| question | 否 | string | 问题 |
+| title | 否 | string | 问题标题 |
+| question | 否  | array | 问题 example:["问题1","问题2"] |
 | answer | 否 | string | 答案|
 | scroll_id | 否 | string | 用作ES分页，第一次请求时不需要加此参数，下一页开始每次都需要加上该属性|
 
@@ -700,12 +730,14 @@ DELETE http://dev-foai.foschool.cn/cms/v1/topics/AWIyuqeG7YT7ZlJSzFnD
         {
             "_id": "AWTxME6ZH5zGG77qDeYv",
             "answer": "对简单的民事案件，原告可以口头起诉。当事人双方可以同时到基层人民法院或者它派出的法庭，请求解决纠纷。基层人民法院或者它派出的法庭可以当即审理，也可以另定日期审理。",
-            "question": "民事诉讼法第一百五十八条####||民事诉讼法第一百五十八条是什么####||讲一下民事诉讼法第一百五十八条"
+            "question": ["民事诉讼法第一百五十八条","民事诉讼法第一百五十八条是什么","讲一下民事诉讼法第一百五十八条"]
+            "title":"民事诉讼法第一百五十八条"
         },
         {
             "_id": "AWTxME6ZH5zGG77qDeYz",
             "answer": "基层人民法院和它派出的法庭审理符合本法第一百五十七条第一款规定的简单的民事案件，标的额为各省、自治区、直辖市上年度就业人员年平均工资百分之三十以下的，实行一审终审。",
-            "question": "民事诉讼法第一百六十二条####||民事诉讼法第一百六十二条是什么####||讲一下民事诉讼法第一百六十二条"
+            "question": ["民事诉讼法第一百六十二条","民事诉讼法第一百六十二条是什么","讲一下民事诉讼法第一百六十二条"]
+            "title":"民事诉讼法第一百六十二条"
         }
     ],
     "scroll_id": "DnF1ZXJ5VGhlbkZldGNoBQAAAAAALpbrFlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAC6W7RZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAuluwWWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQAAAAAALpbuFlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAC6W7xZaRi0zc0JTRFRVLUViemNQa2pEalVB",
@@ -723,12 +755,14 @@ DELETE http://dev-foai.foschool.cn/cms/v1/topics/AWIyuqeG7YT7ZlJSzFnD
          {
             "_id": "AWTxME6ZH5zGG77qDeXy",
             "answer": "调解达成协议，人民法院应当制作调解书。调解书应当写明诉讼请求、案件的事实和调解结果。调解书由审判人员、书记员署名，加盖人民法院印章，送达双方当事人。调解书经双方当事人签收后，即具有法律效力。",
-            "question": "民事诉讼法第九十七条####||民事诉讼法第九十七条是什么####||讲一下民事诉讼法第九十七条"
+            "question": ["民事诉讼法第九十七条","民事诉讼法第九十七条是什么","讲一下民事诉讼法第九十七条"],
+            "title": "民事诉讼法第九十七条"
         },
         {
             "_id": "AWTxME6ZH5zGG77qDeX0",
             "answer": "调解未达成协议或者调解书送达前一方反悔的，人民法院应当及时判决。",
-            "question": "民事诉讼法第九十九条####||民事诉讼法第九十九条是什么####||讲一下民事诉讼法第九十九条"
+            "question": ["民事诉讼法第九十九条","民事诉讼法第九十九条是什么","讲一下民事诉讼法第九十九条"],
+            "title":"民事诉讼法第九十九条"
         }
     ],
     "scroll_id": "DnF1ZXJ5VGhlbkZldGNoBQAAAAAALpbrFlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAC6W7RZaRi0zc0JTRFRVLUViemNQa2pEalVBAAAAAAAuluwWWkYtM3NCU0RUVS1FYnpjUGtqRGpVQQAAAAAALpbuFlpGLTNzQlNEVFUtRWJ6Y1BrakRqVUEAAAAAAC6W7xZaRi0zc0JTRFRVLUViemNQa2pEalVB",
@@ -784,8 +818,8 @@ DELETE http://dev-foai.foschool.cn/cms/v1/topics/AWIyuqeG7YT7ZlJSzFnD
 | ---- | ------- | --- | ---- |
 | _id | 是 | string | 返回结果ID |
 | answer | 是 | string | answer |
-| question | 是 | string | question |
-
+| question | 是 | array | question example:["婚姻法是什么","婚姻法"]|
+| title | 是 | string | title |
 请求示例：http://dev-foai.foschool.cn/cms/v1/laws/AWTxMFAIH5zGG77qDewp
 ```
 ```
@@ -795,7 +829,8 @@ DELETE http://dev-foai.foschool.cn/cms/v1/topics/AWIyuqeG7YT7ZlJSzFnD
     "data": {
         "_id": "AWTxMFAIH5zGG77qDewp",
         "answer": "《中华人民共和国婚姻法 》全文共分为6章，包括总则、结婚、 家庭关系、离婚、救助措施与法律责任、附则，共51条。",
-        "question": "婚姻法是什么####||婚姻法####||说一说婚姻法####||讲一下婚姻法"
+        "question": ["婚姻法是什么","婚姻法","说一说婚姻法","讲一下婚姻法"],
+        "title":"婚姻法是什么"
     },
     "errcode": 0,
     "errmsg": "ok"
@@ -822,7 +857,8 @@ DELETE http://dev-foai.foschool.cn/cms/v1/topics/AWIyuqeG7YT7ZlJSzFnD
 
 | 参数 | 是否必须 | 类型 | 说明 |
 | ---- | ------- | --- | ---- |
-| question | 否 | string | 问题 |
+| title | 否  | string | 问题标题 |
+| question | 否 | array | 问题 example: ["婚姻法是什么","婚姻法"]|
 | answer | 否 | string | 答案 |
 
 * **返回参数：**
@@ -838,7 +874,8 @@ http://dev-foai.foschool.cn/cms/v1/law/AWTk052eH5zGG77qDcj8
 ```json
 {
      "answer": "人民法院审理民事案件，必须以事实为根据，以法律为准绳。",
-     "question": "民事诉讼法第七条"
+     "question": "民事诉讼法第七条",
+     "title":"民事诉讼法第七条"
 }
 ```
 
