@@ -15,18 +15,6 @@
     "answer": ""
 }
 ```
-or
-
-```json
-{
-    "_id": "",
-    "title": "",
-    "topic": "",
-    "question": "",
-    "answer": ""
-}
-```
-
 
 ## 接口定义
 **content management system api**
@@ -54,9 +42,9 @@ or
 
 | 参数 | 是否必须 | 类型 | 说明 |
 | ---- | ------- | --- | ---- |
-| topic | 是 | string | 问题领域 |
+| topic | 是 | array | 问题领域 |
 | title | 是  | string | 问题标题 |
-| question | 是  | string | 问题 |
+| question | 是  | array | 问题 |
 | answer | 是  | string | 答案 |
 
 返回参数：
@@ -76,9 +64,9 @@ errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
             "answer": "故意杀人的，处死刑、无期徒刑或者十年以上有期徒刑；情节较轻的，处三年以上十年以下有期徒刑"  
         },
         {
-            "topic": "刑事辩护",
+            "topic": ["刑事辩护"],
             "title": "盗窃罪五万左右判多久",
-            "question": "盗窃罪五万左右判多久",
+            "question": ["盗窃罪五万左右判多久"],
             "answer": "再无其他犯罪情形的情况下，三年以上七年以下，五万元当在5-6年左右。"  
         }
     ]
@@ -139,16 +127,16 @@ errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
     "questions": [
         {
             "_id": "AWIyyRtn7YT7ZlJSzG5h",
-            "topic": "刑事辩护",
+            "topic": ["刑事辩护"],
             "title": "故意杀人罪.我想知道他们能判多少年？",
-            "question": "我的朋友几个人喝了酒打架把人打死现在自首一个被抓一个其他都在逃，我想知道他们能判多少年？",
+            "question": ["我的朋友几个人喝了酒打架把人打死现在自首一个被抓一个其他都在逃，我想知道他们能判多少年？"],
             "answer": "故意杀人的，处死刑、无期徒刑或者十年以上有期徒刑；情节较轻的，处三年以上十年以下有期徒刑"  
         },
         {
             "_id": "AWIyyRtn7YT7ZlJSzG5m",
-            "topic": "刑事辩护",
+            "topic": ["刑事辩护"],
             "title": "盗窃罪五万左右判多久",
-            "question": "盗窃罪五万左右判多久",
+            "question": ["盗窃罪五万左右判多久"],
             "answer": "再无其他犯罪情形的情况下，三年以上七年以下，五万元当在5-6年左右。"  
         }
     ],
@@ -166,16 +154,16 @@ errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
     "questions": [
         {
             "_id": "AWIyyRtn7YT7ZlJSzG5h",
-            "topic": "刑事辩护",
+            "topic": ["刑事辩护"],
             "title": "故意杀人罪.我想知道他们能判多少年？",
-            "question": "我的朋友几个人喝了酒打架把人打死现在自首一个被抓一个其他都在逃，我想知道他们能判多少年？",
+            "question": ["我的朋友几个人喝了酒打架把人打死现在自首一个被抓一个其他都在逃，我想知道他们能判多少年？"],
             "answer": "故意杀人的，处死刑、无期徒刑或者十年以上有期徒刑；情节较轻的，处三年以上十年以下有期徒刑"  
         },
         {
             "_id": "AWIyyRtn7YT7ZlJSzG5m",
-            "topic": "刑事辩护",
+            "topic": ["刑事辩护"],
             "title": "盗窃罪五万左右判多久",
-            "question": "盗窃罪五万左右判多久",
+            "question": ["盗窃罪五万左右判多久"],
             "answer": "再无其他犯罪情形的情况下，三年以上七年以下，五万元当在5-6年左右。"  
         }
     ],
@@ -231,7 +219,9 @@ errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
 | ---- | ------- | --- | ---- |
 | _id | 是 | string | 返回结果ID |
 | answer | 是 | string | answer |
-| question | 是 | string | question |
+| question | 是 | array | question |
+| title | 是 | string | title |
+| topic | 是 | array | topic |
 
 请求示例：http://dev-foai.foschool.cn/cms/v1/questions/AWTk052eH5zGG77qDcj8
 ```
@@ -242,9 +232,9 @@ errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
     "data": {
             "_id": "AWThU-NhH5zGG77qCt8W",
             "answer": "可以让对方起诉。",
-            "question": "您好！在2011年2月份前妻按揭买了一套新住房，户名是她，首付是岳父给的钱，办理银行贷款时我也签了字。在当年4月份她提出离婚，我同意离了婚，当时在离婚协议书上说明房子是属于她父亲的。就一直没有联系，直到前几天，她说要卖掉房子要我去签字，我没去理她，她就说去法院起诉我。不知道我有没有法律义务去给她卖房签字，如我一直不理睬可要承担什么法律责任？",
+            "question": ["您好！在2011年2月份前妻按揭买了一套新住房，户名是她，首付是岳父给的钱，办理银行贷款时我也签了字。在当年4月份她提出离婚，我同意离了婚，当时在离婚协议书上说明房子是属于她父亲的。就一直没有联系，直到前几天，她说要卖掉房子要我去签字，我没去理她，她就说去法院起诉我。不知道我有没有法律义务去给她卖房签字，如我一直不理睬可要承担什么法律责任？"],
             "title": "房产纠纷起诉怎么办？",
-            "topic": "房产纠纷"
+            "topic": ["房产纠纷"]
     },
     "errcode": 0,
     "errmsg": "ok"
@@ -271,9 +261,9 @@ errmsg	是	string	errcode为0时返回ok，其他情况返回异常信息
 
 | 参数 | 是否必须 | 类型 | 说明 |
 | ---- | ------- | --- | ---- |
-| topic | 否 | string | 问题领域 |
+| topic | 否 | array | 问题领域 |
 | title | 否 | string | 问题标题 |
-| question | 否 | string | 问题 |
+| question | 否 | array | 问题 |
 | answer | 否 | string | 答案 |
 
 * **返回参数：**
