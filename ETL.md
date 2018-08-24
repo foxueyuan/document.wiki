@@ -1,5 +1,10 @@
 ## https://www.npmjs.com/package/elasticdump
 
+### datamove
+elasticdump --input=http://localhost:9200/fo-index --output=http://production:9200/fo-index --type=mapping
+
+elasticdump --limit 1000 --input=http://localhost:9200/fo-index --output=http://production:9200/fo-index  --type=data
+
 ### dump:
 
 * elasticdump --limit 1000 --input=http://localhost:9200/fo-index/qa --output=./data/qa.json  --type=data
